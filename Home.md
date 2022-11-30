@@ -55,3 +55,19 @@ INSERT INTO Patients VALUES (2, 'Chico', 5, 'Periquito', 'B-', 1);
 INSERT INTO Patients VALUES (3, 'Valdira', 44, 'Tartaruga', 'O+', 2);
 
 ```
+CREATE TABLE Doctors (
+  Id int NOT NULL PRIMARY KEY,
+  Name varchar(255) NOT NULL,
+  Speciality varchar(255) NOT NULL,
+  Cpf varchar(255) NOT NULL,
+  AddressId int NOT NULL,
+  Telephone varchar(255) NOT NULL
+);
+
+CREATE TABLE Anamnesis (
+  Id int NOT NULL PRIMARY KEY,
+  PatientId int NOT NULL,
+  Symptoms varchar(255) NOT NULL,
+  Diagnosis varchar(255) NOT NULL,
+  Observations varchar(255) NOT NULL
+);
