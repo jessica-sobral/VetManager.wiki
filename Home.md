@@ -26,11 +26,11 @@ CREATE TABLE Hospitals (
   Name VARCHAR(255) NOT NULL,
   Telephone1 VARCHAR(255) NOT NULL,
   Telephone2 VARCHAR(255),
-  AddressId INT
+  AddressId INT NOT NULL
 );
 
 ALTER TABLE Hospitals ADD CONSTRAINT hospitals_pk PRIMARY KEY (Id);
-ALTER TABLE Hospitals ADD CONSTRAINT hospitals_addresses_fk FOREIGN KEY (AddressId) REFERENCES Addresses (Id) ON DELETE SET NULL;
+ALTER TABLE Hospitals ADD CONSTRAINT hospitals_addresses_fk FOREIGN KEY (AddressId) REFERENCES Addresses (Id);
 
 INSERT INTO Hospitals VALUES (1, 'Vet Unidade Santo Antônio', '3385-7071', '2271-4607', 1);
 INSERT INTO Hospitals VALUES (2, 'Vet Unidade São Cristóvão', '2603-6214', '3796-5498', 2);
@@ -40,12 +40,12 @@ CREATE TABLE Tutors (
   Id INT NOT NULL,
   Name VARCHAR(255) NOT NULL,
   Cpf BIGINT NOT NULL,
-  AddressId INT,
+  AddressId INT NOT NULL,
   Telephone VARCHAR(16) NOT NULL
 );
 
 ALTER TABLE Tutors ADD CONSTRAINT tutors_pk PRIMARY KEY (Id);
-ALTER TABLE Tutors ADD CONSTRAINT tutors_addresses_fk FOREIGN KEY (AddressId) REFERENCES Addresses (Id) ON DELETE SET NULL;
+ALTER TABLE Tutors ADD CONSTRAINT tutors_addresses_fk FOREIGN KEY (AddressId) REFERENCES Addresses (Id);
 ALTER TABLE Tutors ADD CONSTRAINT tutors_cpf_unique UNIQUE (Cpf);
 ALTER TABLE Tutors ADD CONSTRAINT tutors_cpf_ck CHECK(LENGTH(Cpf) = 11);
 
@@ -62,7 +62,7 @@ CREATE TABLE Patients (
 );
 
 ALTER TABLE Patients ADD CONSTRAINT patients_pk PRIMARY KEY (Id);
-ALTER TABLE Patients ADD CONSTRAINT patients_tutors_fk FOREIGN KEY (TutorId) REFERENCES Tutors (Id) ON DELETE CASCADE;
+ALTER TABLE Patients ADD CONSTRAINT patients_tutors_fk FOREIGN KEY (TutorId) REFERENCES Tutors (Id);
 ALTER TABLE Patients ADD CONSTRAINT patients_birthdate_ck CHECK(BirthDate <= SYSDATE());
 
 INSERT INTO Patients VALUES (1, 'Francisco', '2009-06-13', 'Papagaio', 'A+', 1);
@@ -74,12 +74,12 @@ CREATE TABLE Doctors (
   Name VARCHAR(255) NOT NULL,
   Speciality VARCHAR(255) NOT NULL,
   Cpf BIGINT NOT NULL,
-  AddressId INT,
+  AddressId INT NOT NULL,
   Telephone VARCHAR(255) NOT NULL
 );
 
 ALTER TABLE Doctors ADD CONSTRAINT doctors_pk PRIMARY KEY (Id);
-ALTER TABLE Doctors ADD CONSTRAINT doctors_addresses_fk FOREIGN KEY (AddressId) REFERENCES Addresses (Id) ON DELETE SET NULL;
+ALTER TABLE Doctors ADD CONSTRAINT doctors_addresses_fk FOREIGN KEY (AddressId) REFERENCES Addresses (Id);
 ALTER TABLE Doctors ADD CONSTRAINT doctors_cpf_unique UNIQUE (Cpf);
 ALTER TABLE Doctors ADD CONSTRAINT doctors_cpf_ck CHECK(LENGTH(Cpf) = 11);
 
@@ -96,7 +96,7 @@ CREATE TABLE Anamnesis (
 );
 
 ALTER TABLE Anamnesis ADD CONSTRAINT anamnesis_pk PRIMARY KEY (Id);
-ALTER TABLE Anamnesis ADD CONSTRAINT anamnesis_patients_fk FOREIGN KEY (PatientId) REFERENCES Patients (Id) ON DELETE CASCADE;
+ALTER TABLE Anamnesis ADD CONSTRAINT anamnesis_patients_fk FOREIGN KEY (PatientId) REFERENCES Patients (Id);
 
 INSERT INTO Anamnesis VALUES (1, 1, 'Dores no abdômen', 'Infecção Intestinal', 'Manter em repouso');
 INSERT INTO Anamnesis VALUES (2, 2, 'Secreção no ouvido', 'Otite', 'Manter medicação');
@@ -104,20 +104,19 @@ INSERT INTO Anamnesis VALUES (2, 2, 'Secreção no ouvido', 'Otite', 'Manter med
 CREATE TABLE Procedures (
 	Id INT NOT NULL,
     PatientId INT NOT NULL,
-    DoctorId INT,
-    HospitalId INT,
+    DoctorId INT NOT NULL,
+    HospitalId INT NOT NULL,
     DateTime DATETIME NOT NULL,
     Type VARCHAR(20) NOT NULL,
     Description VARCHAR(255)
 );
 
 ALTER TABLE Procedures ADD CONSTRAINT anamnesis_pk PRIMARY KEY (Id);
-ALTER TABLE Procedures ADD CONSTRAINT procedures_patients_fk FOREIGN KEY (PatientId) REFERENCES Patients (Id) ON DELETE CASCADE;
-ALTER TABLE Procedures ADD CONSTRAINT procedures_doctors_fk FOREIGN KEY (DoctorId) REFERENCES Doctors (Id) ON DELETE SET NULL;
-ALTER TABLE Procedures ADD CONSTRAINT procedures_hospitals_fk FOREIGN KEY (HospitalId) REFERENCES Hospitals (Id) ON DELETE SET NULL;
+ALTER TABLE Procedures ADD CONSTRAINT procedures_patients_fk FOREIGN KEY (PatientId) REFERENCES Patients (Id);
+ALTER TABLE Procedures ADD CONSTRAINT procedures_doctors_fk FOREIGN KEY (DoctorId) REFERENCES Doctors (Id);
+ALTER TABLE Procedures ADD CONSTRAINT procedures_hospitals_fk FOREIGN KEY (HospitalId) REFERENCES Hospitals (Id);
 ALTER TABLE Procedures ADD CONSTRAINT procedures_datetime_ck CHECK(DateTime <= SYSDATE());
 
 INSERT INTO Procedures VALUES (1, 1, 1, 1, '2019-07-12 12:03:00', 'Vacina', 'Paciente tomou vacina V10');
 INSERT INTO Procedures VALUES (2, 1, 2, 1, '2018-11-03 19:15:00', 'Cirurgia', 'Paciente fez cirurgia de remoção de tumor');
-
 ```
